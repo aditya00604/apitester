@@ -1,0 +1,46 @@
+{
+  "name": "api-tester-electron",
+  "version": "1.0.0",
+  "description": "Electron-based API testing application with error analysis and test automation",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never"
+  },
+  "keywords": [
+    "electron",
+    "api-testing",
+    "postman-alternative",
+    "rest-client"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "@types/node": "^24.3.0",
+    "axios": "^1.5.0",
+    "codemirror": "^6.0.1",
+    "electron-store": "^8.1.0",
+    "form-data": "^4.0.4",
+    "highlight.js": "^11.8.0",
+    "sqlite3": "^5.1.6",
+    "uuid": "^11.1.0"
+  },
+  "build": {
+    "appId": "com.apitester.app",
+    "productName": "API Tester",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "node_modules/**/*"
+    ]
+  }
+}

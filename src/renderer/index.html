@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:;">
+    <title>API Tester Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar"></div>
+            <div class="sidebar-header"></div>
+                <div class="app-title">
+                    <i class="fas fa-rocket"></i>
+                    <h2>API Tester Pro</h2>
+                </div>
+                <button id="new-request-btn" class="btn btn-primary"></button>
+                    <i class="fas fa-plus"></i>
+                    New Request
+                </button>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-save"></i> Saved Tests</h3>
+                    <button id="refresh-tests-btn" class="btn btn-small">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div id="saved-tests-list" class="tests-list"></div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-history"></i> History</h3>
+                    <button id="clear-history-btn" class="btn btn-small">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="history-filters">
+                    <select id="method-filter">
+                        <option value="">All Methods</option>
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="DELETE">DELETE</option>
+                        <option value="PATCH">PATCH</option>
+                    </select>
+                    <input type="text" id="url-filter" placeholder="Filter by URL">
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </div>
+            
+            <div class="sidebar-section">
+                <button id="batch-test-btn" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i>
+                    Run Batch Tests
+                </button>
+                <button id="import-btn" class="btn btn-secondary">
+                    <i class="fas fa-upload"></i>
+                    Import
+                </button>
+                <button id="export-btn" class="btn btn-secondary">
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+                <button id="settings-btn" class="btn btn-secondary"></button>
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="request-section">
+                <div class="request-header">
+                    <div class="request-line">
+                        <select id="method-select" class="method-select">
+                            <option value="GET">GET</option>
+                            <option value="POST">POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                            <option value="PATCH">PATCH</option>
+                            <option value="HEAD">HEAD</option>
+                            <option value="OPTIONS">OPTIONS</option>
+                        </select>
+                        <input type="text" id="url-input" class="url-input" placeholder="Enter request URL">
+                        <button id="send-btn" class="btn btn-primary send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Send
+                        </button>
+                    </div>
+                    
+                    <div class="request-actions">
+                        <button id="save-test-btn" class="btn btn-secondary">
+                            <i class="fas fa-save"></i>
+                            Save Test
+                        </button>
+                        <button id="generate-collection-btn" class="btn btn-secondary">
+                            <i class="fas fa-code"></i>
+                            Generate Frontend
+                        </button>
+                    </div>
+                </div>
+
+                <div class="request-tabs"></div>
+                    <button class="tab-btn active" data-tab="params">Params</button>
+                    <button class="tab-btn" data-tab="headers">Headers</button>
+                    <button class="tab-btn" data-tab="body">Body</button>
+                    <button class="tab-btn" data-tab="auth">Auth</button>
+                </div>
+
+                <div class="tab-content"></div>
+                    <div id="params-tab" class="tab-pane active">
+                        <div class="key-value-editor"></div>
+                            <div class="kv-header"></div>
+                                <span>Key</span>
+                                <span>Value</span>
+                                <span>Description</span>
+                                <span></span>
+                            </div>
+                            <div id="params-editor" class="kv-body"></div>
+                            <button class="add-param-btn">Add Parameter</button>
+                        </div>
+                    </div>
+
+                    <div id="headers-tab" class="tab-pane"></div>
+                        <div class="key-value-editor">
+                            <div class="kv-header"></div>
+                                <span>Key</span>
+                                <span>Value</span>
+                                <span>Description</span>
+                                <span></span>
+                            </div>
+                            <div id="headers-editor" class="kv-body"></div>
+                            <button class="add-header-btn">Add Header</button>
+                        </div>
+                    </div>
+
+                    <div id="body-tab" class="tab-pane">
+                        <div class="body-type-selector">
+                            <label><input type="radio" name="body-type" value="none" checked> None</label>
+                            <label><input type="radio" name="body-type" value="json"> JSON</label>
+                            <label><input type="radio" name="body-type" value="text"> Text</label>
+                            <label><input type="radio" name="body-type" value="form"> Form Data</label>
+                            <label><input type="radio" name="body-type" value="binary"> Binary/File</label>
+                        </div>
+                        <div id="body-editor">
+                            <div id="body-text-container">
+                                <textarea id="body-text" placeholder="Enter request body"></textarea>
+                            </div>
+                            <div id="body-form-container" style="display: none;">
+                                <div class="form-data-editor"></div>
+                                    <div class="form-data-header"></div>
+                                        <span>Key</span>
+                                        <span>Value</span>
+                                        <span>Type</span>
+                                        <span></span>
+                                    </div>
+                                    <div id="form-data-editor" class="form-data-body"></div>
+                                    <button class="add-form-data-btn btn btn-outline">
+                                        <i class="fas fa-plus"></i> Add Field
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="body-binary-container" style="display: none;">
+                                <div class="file-upload-area">
+                                    <div class="file-drop-zone" id="file-drop-zone">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Drag and drop a file here, or click to select</p>
+                                        <input type="file" id="file-input" style="display: none;">
+                                        <button class="btn btn-outline" id="select-file-btn">
+                                            <i class="fas fa-file"></i> Select File
+                                        </button>
+                                    </div>
+                                    <div id="selected-file-info" class="selected-file-info" style="display: none;">
+                                        <div class="file-info">
+                                            <i class="fas fa-file"></i>
+                                            <span id="file-name"></span>
+                                            <span id="file-size"></span>
+                                            <button id="remove-file-btn" class="btn btn-danger btn-small">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="auth-tab" class="tab-pane">
+                        <div class="auth-type-selector">
+                            <label><input type="radio" name="auth-type" value="none" checked> No Auth</label>
+                            <label><input type="radio" name="auth-type" value="basic"> Basic Auth</label>
+                            <label><input type="radio" name="auth-type" value="bearer"> Bearer Token</label>
+                            <label><input type="radio" name="auth-type" value="api-key"> API Key</label>
+                        </div>
+                        <div id="auth-fields"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="response-section">
+                <div class="response-header">
+                    <h3>Response</h3>
+                    <div class="response-info">
+                        <span id="response-status" class="status-badge"></span>
+                        <span id="response-time" class="time-badge"></span>
+                        <span id="response-size" class="size-badge"></span>
+                    </div>
+                </div>
+
+                <div class="response-tabs"></div>
+                    <button class="tab-btn active" data-tab="response-body-tab">Body</button>
+                    <button class="tab-btn" data-tab="response-headers-tab">Headers</button>
+                    <button class="tab-btn" data-tab="response-cookies-tab">Cookies</button>
+                </div>
+
+                <div class="response-content">
+                    <div id="response-body-tab" class="tab-pane active">
+                        <div class="response-controls">
+                            <select id="response-format">
+                                <option value="json">JSON</option>
+                                <option value="html">HTML</option>
+                                <option value="text">Text</option>
+                                <option value="image">Image</option>
+                                <option value="xml">XML</option>
+                            </select>
+                            <button id="download-response-btn" class="btn btn-small">Download</button>
+                            <button id="copy-response-btn" class="btn btn-small">Copy</button>
+                        </div>
+                        <div id="response-body" class="response-body"></div>
+                        
+                        <div id="error-analysis" class="error-analysis" style="display: none;"></div>
+                            <div class="error-header"></div>
+                                <h4>Error Analysis</h4>
+                                <button id="analyze-error-btn" class="btn btn-primary btn-small">Analyze with AI</button>
+                            </div>
+                            <div id="error-analysis-content" class="analysis-content"></div>
+                        </div>
+                    </div>
+
+                    <div id="response-headers-tab" class="tab-pane"></div>
+                        <div id="response-headers-content" class="headers-content"></div>
+                    </div>
+
+                    <div id="response-cookies-tab" class="tab-pane"></div>
+                        <div id="response-cookies-content" class="cookies-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="save-test-modal" class="modal"></div>
+        <div class="modal-content"></div>
+            <div class="modal-header">
+                <h3>Save Test</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="test-name" placeholder="Test Name" required>
+                <textarea id="test-description" placeholder="Description (optional)"></textarea>
+                <input type="text" id="test-tags" placeholder="Tags (comma separated)">
+            </div>
+            <div class="modal-footer">
+                <button id="save-test-confirm" class="btn btn-primary">Save</button>
+                <button class="btn btn-secondary modal-close">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="batch-test-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Run Batch Tests</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="batch-test-list" class="batch-test-list"></div>
+                <button id="select-all-tests" class="btn btn-secondary">Select All</button>
+                <button id="deselect-all-tests" class="btn btn-secondary">Deselect All</button>
+            </div>
+            <div class="modal-footer"></div>
+                <button id="run-batch-confirm" class="btn btn-primary">Run Tests</button>
+                <button class="btn btn-secondary modal-close">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body"></div>
+                <div class="setting-group"></div>
+                    <label for="gemini-api-key">Gemini API Key:</label>
+                    <input type="password" id="gemini-api-key" placeholder="Enter your Gemini API key">
+                    <small>Required for AI error analysis</small>
+                </div>
+                <div class="setting-group">
+                    <label for="request-timeout">Request Timeout (ms):</label>
+                    <input type="number" id="request-timeout" value="30000" min="1000" max="300000">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-settings" class="btn btn-primary">Save</button>
+                <button class="btn btn-secondary modal-close">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="collection-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Generate Test Collection</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="collection-options" style="margin-bottom: 12px;"></div>
+                    <label><input type="checkbox" id="include-current"> Include current request</label>
+                </div>
+
+                <div class="ai-instructions" style="margin-bottom: 12px;">
+                    <label for="ai-generation-instructions"><strong>AI Instructions (optional)</strong></label>
+                    <textarea id="ai-generation-instructions" placeholder="Add guidance for Gemini to generate a functional HTML frontend for your backend APIs..."></textarea>
+                </div>
+
+                <div id="collection-preview" class="collection-preview">
+                </div>
+            </div>
+            <div class="modal-footer" style="display:flex; gap:8px; align-items: center; justify-content: flex-end;"></div>
+                <button id="generate-collection-confirm" class="btn btn-primary">Generate HTML</button>
+                <button class="btn btn-secondary modal-close">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <div class="loading-text">Processing...</div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
